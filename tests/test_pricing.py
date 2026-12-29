@@ -73,7 +73,7 @@ def test_estimate_dynamic_model_uses_sdk_default():
 
 def test_estimate_anthropic_model():
     engine = PricingEngine()
-    call = _make_call("claude-sonnet-4-20250514", sdk="anthropic", max_tokens=1024)
+    call = _make_call("claude-sonnet-4-5", sdk="anthropic", max_tokens=1024)
     est = engine.estimate(call, calls_per_month=500)
     assert est.model_found is True
     assert est.monthly_estimate is not None
@@ -163,7 +163,7 @@ def test_estimate_dynamic_anthropic_uses_claude_default():
     engine = PricingEngine()
     est = engine.estimate(call)
     assert est.model_found is True
-    assert est.used_default_model == "claude-sonnet-4-20250514"
+    assert est.used_default_model == "claude-sonnet-4-5"
 
 
 def test_estimate_dynamic_google_uses_gemini_default():
@@ -179,7 +179,7 @@ def test_estimate_dynamic_google_uses_gemini_default():
     engine = PricingEngine()
     est = engine.estimate(call)
     assert est.model_found is True
-    assert est.used_default_model == "gemini-2.0-flash"
+    assert est.used_default_model == "gemini-2.5-flash"
 
 
 def test_estimate_per_sdk_config_overrides_builtin():
